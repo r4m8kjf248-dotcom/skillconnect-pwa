@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2249">
+<meta name="description" content="SkillConnect — Find a Skill. Hire a Professional.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>SkillConnect</title>
+<style>
+:root{--navy:#0d2249;--blue:#1458d4;--gold:#ffc414;--ink:#14213d;--muted:#64748b;--bg:#f4f7fc;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 18px 24px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:46px;height:46px;border-radius:13px}.brand strong{font-size:21px}.brand span{color:var(--gold)}
+.tag{font-size:12px;color:#d7e4ff;margin-top:2px}.hero{margin-top:22px}.hero h1{font-size:28px;line-height:1.1;margin:0 0 8px}.hero p{margin:0;color:#d7e4ff;font-size:14px}
+main{max-width:720px;margin:auto;padding:16px 15px 90px}.search{display:flex;gap:8px;margin-top:-2px}.search input{flex:1;min-width:0}
+input,select,textarea{font:inherit;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;width:100%;color:var(--ink)}
+button{font:inherit;border:0;border-radius:12px;padding:13px 16px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#e9efff;color:var(--blue)}button.gold{background:var(--gold);color:var(--navy)}
+h2{font-size:18px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile,.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #0d22490b}
+.tile{min-height:95px;text-align:center;font-size:13px;font-weight:650}.emoji{font-size:25px;display:block;margin-bottom:7px}
+.row{display:flex;align-items:center;gap:12px}.row .grow{flex:1}.muted{color:var(--muted);font-size:13px}.pro{display:flex;gap:12px;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;background:#e9efff;display:grid;place-items:center;font-size:24px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
+.nav button{background:transparent;color:#52617a;padding:5px 8px;font-size:11px}.nav button.active{color:var(--blue)}
+.view{display:none}.view.active{display:block}.pill{display:inline-block;background:#e9f7ef;color:#147a43;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:700}
+.notice{background:#fff8df;border:1px solid #f3dfa0;border-radius:12px;padding:11px;font-size:12px;color:#735900;margin-top:14px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}.stack{display:grid;gap:8px}.steps{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start}.num{background:#e9efff;color:var(--blue);font-weight:800;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){header{padding:24px max(24px,calc((100vw - 680px)/2)) 30px}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="assets/icon-192.png" alt=""><div><strong>Skill<span>Connect</span></strong><div class="tag">Find a Skill. Hire a Professional.</div></div></div>
+ <div class="hero"><h1>Skills. Services.<br><span style="color:var(--gold)">Solutions.</span></h1><p>Connect with service professionals and skilled businesses.</p></div>
+</header>
+<main>
+ <section id="home" class="view active">
+  <div class="search"><input id="searchInput" placeholder="Search for a service…" aria-label="Search services"><button onclick="searchServices()">Search</button></div>
+  <h2>Browse services</h2>
+  <div class="grid" id="categories">
+   <button class="tile secondary" onclick="choose('Electrical repairs')"><span class="emoji">⚡</span>Electrical repairs</button>
+   <button class="tile secondary" onclick="choose('Plumbing')"><span class="emoji">🚰</span>Plumbing</button>
+   <button class="tile secondary" onclick="choose('Phone repairs')"><span class="emoji">📱</span>Phone repairs</button>
+   <button class="tile secondary" onclick="choose('AC repairs')"><span class="emoji">❄️</span>AC repairs</button>
+   <button class="tile secondary" onclick="choose('Graphic design')"><span class="emoji">🎨</span>Graphic design</button>
+   <button class="tile secondary" onclick="choose('Cleaning')"><span class="emoji">🧹</span>Cleaning</button>
+  </div>
+  <h2>How SkillConnect works</h2>
+  <div class="card steps">
+   <div class="step"><span class="num">1</span><div><b>Find a professional</b><div class="muted">Browse services and choose a provider.</div></div></div>
+   <div class="step"><span class="num">2</span><div><b>Request a job</b><div class="muted">Describe the work and request a quote.</div></div></div>
+   <div class="step"><span class="num">3</span><div><b>Stay informed</b><div class="muted">Track job progress and contact support.</div></div></div>
+  </div>
+  <div class="notice">Prototype preview: listings, bookings, GPS tracking, payments and OTP delivery are not connected yet. Demo content is not a real provider directory.</div>
+ </section>
+ <section id="find" class="view">
+  <h2>Find a professional</h2><p class="muted">Choose a service and city. Live search will be connected to the SkillConnect database in a later build.</p>
+  <label>Service</label><select id="service"><option>Electrical repairs</option><option>Plumbing</option><option>Phone repairs</option><option>AC repairs</option><option>Graphic design</option><option>Social media management</option><option>Carpentry</option></select>
+  <label>City</label><select id="city"><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Benin City</option><option>Warri</option><option>Asaba</option></select>
+  <button style="width:100%;margin-top:14px" onclick="alert('Search preview only. Live professional listings are not connected yet.')">Search professionals</button>
+ </section>
+ <section id="jobs" class="view">
+  <h2>My jobs</h2><div class="panel"><b>No active jobs yet</b><p class="muted">Your accepted requests and job updates will appear here after accounts and bookings are connected.</p></div>
+ </section>
+ <section id="support" class="view">
+  <h2>SkillConnect Support</h2><div class="panel"><div class="row"><span style="font-size:28px">🤝</span><div><b>How can we help?</b><div class="muted">Our support assistant will guide complaints and disputes.</div></div></div>
+  <label>What happened?</label><select id="issue"><option>Incomplete work</option><option>Missed appointment</option><option>Payment issue</option><option>Poor-quality work</option><option>Account problem</option></select>
+  <label>Describe the issue</label><textarea id="issueDetails" rows="4" placeholder="Tell us what happened…"></textarea>
+  <button style="width:100%;margin-top:10px" onclick="alert('Demo only: complaint submission is not connected. A future version will create a case reference and escalation.')">Preview complaint</button></div>
+ </section>
+ <section id="profile" class="view">
+  <h2>Join SkillConnect</h2><div class="panel">
+   <label>I want to</label><select id="role"><option>Find a professional</option><option>Offer my services</option><option>Both</option></select>
+   <label>Full name / display name</label><input id="name" placeholder="Your name">
+   <label>Phone number</label><input id="phone" type="tel" placeholder="+234…">
+   <label>Email (optional)</label><input id="email" type="email" placeholder="you@example.com">
+   <label>City</label><select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Benin City</option><option>Other</option></select>
+   <button style="width:100%;margin-top:14px" onclick="alert('Registration demo only. No account or verification code will be created or sent.')">Preview registration</button>
+  </div>
+  <div class="notice">Do not enter real personal information in this demo. Registration is not connected to a secure backend.</div>
+ </section>
+</main>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-view="home" onclick="show('home',this)">⌂<br>Home</button>
+ <button data-view="find" onclick="show('find',this)">⌕<br>Find</button>
+ <button data-view="jobs" onclick="show('jobs',this)">▣<br>My jobs</button>
+ <button data-view="support" onclick="show('support',this)">◉<br>Support</button>
+ <button data-view="profile" onclick="show('profile',this)">♙<br>Profile</button>
+</nav>
+<script>
+function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function choose(service){document.getElementById('service').value=service;show('find',document.querySelector('[data-view="find"]'))}
+function searchServices(){let q=document.getElementById('searchInput').value.trim();if(q){document.getElementById('service').value=[...document.getElementById('service').options].some(o=>o.text.toLowerCase()===q.toLowerCase())?q:'Electrical repairs';show('find',document.querySelector('[data-view="find"]'))}else show('find',document.querySelector('[data-view="find"]'))}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
