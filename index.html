@@ -58,7 +58,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
  </section>
  <section id="find" class="view">
   <h2>Find a professional</h2><p class="muted">Choose a service and city. Live search will be connected to the SkillConnect database in a later build.</p>
-  <label>Service</label><select id="service"><option>Electrical repairs</option><option>Plumbing</option><option>Phone repairs</option><option>AC repairs</option><option>Graphic design</option><option>Social media management</option><option>Carpentry</option></select>
+  <label>Service</label
+<select id="service">
+  <option value="">Choose a service</option>
+  <option>Electrical repairs</option>
+  <option>Plumbing</option>
+  <option>Phone repairs</option>
+  <option>AC repairs</option>
+  <option>Graphic design</option>
+  <option>Social media management</option>
+  <option>Carpentry</option>
+  <option>Cleaning</option>
+</select>
+
   <label>City</label><select id="city"><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Benin City</option><option>Warri</option><option>Asaba</option></select>
   <button style="width:100%;margin-top:14px" onclick="alert('Search preview only. Live professional listings are not connected yet.')">Search professionals</button>
  </section>
@@ -92,8 +104,28 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 </nav>
 <script>
 function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
-function choose(service){document.getElementById('service').value=service;show('find',document.querySelector('[data-view="find"]'))}
-function searchServices(){let q=document.getElementById('searchInput').value.trim();if(q){document.getElementById('service').value=[...document.getElementById('service').options].some(o=>o.text.toLowerCase()===q.toLowerCase())?q:'Electrical repairs';show('find',document.querySelector('[data-view="find"]'))}else show('find',document.querySelector('[data-view="find"]'))}
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+
+function searchServices() {
+  const query = document.getElementById('searchInput')
+    .value.trim().toLowerCase();
+
+  const service = document.getElementById('service');
+  const options = [...service.options];
+
+  const match = options.find(option =>
+    option.text.toLowerCase() === query && option.value !== ''
+  );
+
+  if (!query) {
+    show('find', document.querySelector('[data-view="find"]'));
+    return;
+  }
+
+  if (!match) {
+    alert('Service not found. Please choose a listed service.');
+    return;
+  }
+
+  service.value = match.value;
+  show('find', document.querySelector('[data-view="find"]'));
+}
